@@ -18,8 +18,9 @@ class FiltroEstado(str, Enum):
     "En espera de cliente" con state='open' y el listado debe incluirlo.
     """
 
-    ABIERTOS = "abiertos"
-    CERRADOS = "cerrados"
+    PENDIENTE = "Pendiente"
+    PROCESO = "Proceso"
+    FINALIZADO = "Finalizado"
     TODOS = "todos"
 
 

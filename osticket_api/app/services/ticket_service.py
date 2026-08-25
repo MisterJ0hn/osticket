@@ -271,7 +271,7 @@ def responder_ticket(datos: ResponderTicketRequest, numero: str,
 def listar_tickets(
     conexion: Connection,
     email: str,
-    estado: FiltroEstado = FiltroEstado.ABIERTOS,
+    estado: FiltroEstado = FiltroEstado.PENDIENTE,
     estado_nombre: Optional[str] = None,
     desde: Optional[date] = None,
     hasta: Optional[date] = None,

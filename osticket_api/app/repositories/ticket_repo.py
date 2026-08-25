@@ -157,10 +157,12 @@ def _condiciones_estado(estado: FiltroEstado, estado_nombre: Optional[str]
         # de alto nivel: es más específico.
         condiciones.append("s.name = :estado_nombre")
         params["estado_nombre"] = estado_nombre
-    elif estado == FiltroEstado.ABIERTOS:
-        condiciones.append("s.state = 'open'")
-    elif estado == FiltroEstado.CERRADOS:
-        condiciones.append("s.state = 'closed'")
+    elif estado == FiltroEstado.PENDIENTE:
+        condiciones.append("s.name = 'Pendiente'")
+    elif estado == FiltroEstado.PROCESO:
+        condiciones.append("s.name = 'Proceso'")
+    elif estado == FiltroEstado.FINALIZADO:
+        condiciones.append("s.name = 'Finalizado'")
     # FiltroEstado.TODOS no agrega nada (salvo la exclusión de borrados).
 
     return condiciones, params
@@ -169,7 +171,7 @@ def _condiciones_estado(estado: FiltroEstado, estado_nombre: Optional[str]
 def listar_tickets_de_usuario(
     conexion: Connection,
     user_id: int,
-    estado: FiltroEstado = FiltroEstado.ABIERTOS,
+    estado: FiltroEstado = FiltroEstado.PENDIENTE,
     estado_nombre: Optional[str] = None,
     desde: Optional[date] = None,
     hasta: Optional[date] = None,
