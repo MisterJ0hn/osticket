@@ -65,7 +65,7 @@ def crear_ticket(
 def listar_tickets(
     email: str = Query(..., description="Email del usuario dueño de los tickets"),
     estado: FiltroEstado = Query(
-        FiltroEstado.ABIERTOS,
+        FiltroEstado.PENDIENTE,
         description="Filtro de alto nivel. Por defecto, solo los abiertos",
     ),
     estado_nombre: Optional[str] = Query(
