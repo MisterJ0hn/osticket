@@ -1,4 +1,4 @@
-FROM php:8.2-apache-bullseye
+FROM php:8.2-apache-bookworm
 
 # Habilitar módulos Apache necesarios
 RUN a2enmod rewrite headers
