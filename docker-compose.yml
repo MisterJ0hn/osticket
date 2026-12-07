@@ -3,13 +3,12 @@
 #   cp .env.example .env   # y completar credenciales
 #   docker compose up -d
 #
-# La MySQL NO va en un contenedor: se usa la que ya corre en la misma máquina
-# Linux (base codi_soporte, ya migrada con datos). Los contenedores llegan a
-# ella por host.docker.internal, que resuelve gracias al extra_hosts
-# "host-gateway" de cada servicio.
+# La MySQL NO va en este compose: es un contenedor "mysql" que ya corre en el
+# VPS, en la red externa database_net. Los dos servicios se unen a esa red y
+# llegan a la base por su nombre (DB_HOST=mysql).
 #
-# Antes del primer arranque hay que preparar esa MySQL (bind-address y GRANT
-# para la subred 172.28.0.0/24). Los detalles están en DESPLIEGUE.md.
+# Antes del primer arranque hay que crear la base y el usuario en ese MySQL;
+# el usuario debe poder conectar desde la subred de database_net (usar '%').
 
 # Compose V1 (docker-compose 1.x) no entiende la Compose Spec y exige este
 # "version"; sin él interpreta el archivo como formato v1 y falla con
@@ -65,6 +64,7 @@ services:
     networks:
       soporte:
         ipv4_address: ${RED_IP_OSTICKET:-172.28.0.10}
+      database_net:
     healthcheck:
       # Solo comprueba que Apache atiende. A propósito no toca la aplicación:
       # si la base está caída se quiere ver el error de osTicket en el
@@ -129,6 +129,7 @@ services:
     networks:
       soporte:
         ipv4_address: ${RED_IP_API:-172.28.0.20}
+      database_net:
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud')"]
       interval: 30s
@@ -142,6 +143,11 @@ services:
         max-file: "3"
 
 networks:
+  # Red externa donde vive el contenedor "mysql" de este VPS. Ya existe (la
+  # creó el compose de la base): acá solo se une a ella. Dentro de esa red la
+  # base se alcanza por su nombre de servicio: DB_HOST=mysql.
+  database_net:
+    external: true
   soporte:
     driver: bridge
     ipam:
